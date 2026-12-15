@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "next": "^16.5.1",
+    "nextra": "^4.6.1",
+    "nextra-theme-docs": "^4.6.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "postbuild": "pagefind --site .next/server/app --output-path public/_pagefind",
+    "start": "next start",
+    "postinstall": "patch-package"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0",
+    "patch-package": "^8.0.1"
+  }
+}

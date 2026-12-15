@@ -1,0 +1,49 @@
+diff --git a/node_modules/nextra-theme-docs/dist/layout.js b/node_modules/nextra-theme-docs/dist/layout.js
+index 57a511f..bcbd378 100644
+--- a/node_modules/nextra-theme-docs/dist/layout.js
++++ b/node_modules/nextra-theme-docs/dist/layout.js
+@@ -27,7 +27,7 @@ const Layout = (t0) => {
+     const {
+       data: t12,
+       error
+-    } = LayoutPropsSchema.safeParse(themeConfig);
++    } = LayoutPropsSchema.safeParse({ children, ...themeConfig });
+     data = t12;
+     if (error) {
+       throw z.prettifyError(error);
+@@ -83,10 +83,12 @@ const Layout = (t0) => {
+   }
+   let t3;
+   if ($[14] !== children || $[15] !== footer || $[16] !== navbar || $[17] !== pageMap) {
+-    t3 = /* @__PURE__ */ jsxs(ConfigProvider, { pageMap, navbar, footer, children: [
+-      t2,
+-      children
+-    ] });
++    t3 = /* @__PURE__ */ jsxs(ConfigProvider, {
++      pageMap, navbar, footer, children: [
++        t2,
++        children
++      ]
++    });
+     $[14] = children;
+     $[15] = footer;
+     $[16] = navbar;
+@@ -97,11 +99,13 @@ const Layout = (t0) => {
+   }
+   let t4;
+   if ($[19] !== banner || $[20] !== nextThemes || $[21] !== t3) {
+-    t4 = /* @__PURE__ */ jsxs(ThemeProvider, { ...nextThemes, children: [
+-      t1,
+-      banner,
+-      t3
+-    ] });
++    t4 = /* @__PURE__ */ jsxs(ThemeProvider, {
++      ...nextThemes, children: [
++        t1,
++        banner,
++        t3
++      ]
++    });
+     $[19] = banner;
+     $[20] = nextThemes;
+     $[21] = t3;

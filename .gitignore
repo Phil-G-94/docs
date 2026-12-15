@@ -1,0 +1,5 @@
+
+node_modules/
+_pagefind/
+/nextra/ .next/
+AGENTS.md
